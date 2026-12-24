@@ -1,69 +1,87 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, DynamicDrawUsage, OrthographicCamera, Points, Scene, ShaderMaterial, WebGLRenderer } from 'three'
+import {
+  BufferAttribute, BufferGeometry, DynamicDrawUsage, PerspectiveCamera,
+  Points, Scene, ShaderMaterial, WebGLRenderer,
+} from 'three'
 
-export function makeCloud(canvas,context) {
-  const renderer = new WebGLRenderer({canvas,context,alpha:true,premultipliedAlpha:false})
+const cameraDistance = 76
+
+export function makeCloud(canvas, context) {
+  const renderer = new WebGLRenderer({ canvas, context, alpha: true })
   const scene = new Scene()
-  const camera = new OrthographicCamera(-1,1,1,-1,.1,50)
-  camera.position.z = 10
+  const camera = new PerspectiveCamera(40, 1, 1, 150)
+  camera.position.z = cameraDistance
+
   const material = new ShaderMaterial({
-    uniforms:{ dpr:{value:1} },
-    transparent:true, blending:AdditiveBlending, depthWrite:false,
-    vertexShader:`
+    uniforms: {
+      pixelScale: { value: 1 },
+      cameraDistance: { value: cameraDistance },
+    },
+    transparent: true,
+    depthWrite: false,
+    vertexShader: `
       attribute vec4 tone;
       attribute float diameter;
-      uniform float dpr;
+      uniform float pixelScale;
+      uniform float cameraDistance;
       varying vec4 shade;
       void main() {
+        vec4 eye = modelViewMatrix * vec4(position, 1.);
+        float perspective = cameraDistance / -eye.z;
         shade = tone;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
-        gl_PointSize = diameter * 5. * dpr;
+        shade.a *= clamp(perspective, .65, 1.15);
+        gl_Position = projectionMatrix * eye;
+        gl_PointSize = max(3., diameter * 3.5 * pixelScale * perspective);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       varying vec4 shade;
       void main() {
-        float r = length(gl_PointCoord - .5) * 10.;
-        float glow = .34 * exp(-r*r*.16);
-        float core = 1. - smoothstep(.6,1.25,r);
-        gl_FragColor = vec4(shade.rgb,shade.a*(core+glow));
+        float r = length(gl_PointCoord - .5) * 7.;
+        float aa = min(.85, fwidth(r) * .52);
+        float core = 1. - smoothstep(1. - aa, 1. + aa, r);
+        float halo = .15 * exp(-.36 * r * r);
+        gl_FragColor = vec4(shade.rgb, min(1., shade.a * (core + halo)));
       }`,
   })
-  const cloud = new Points(new BufferGeometry(),material)
+  const cloud = new Points(new BufferGeometry(), material)
   cloud.frustumCulled = false
   scene.add(cloud)
-  let xyz,tone,diameter
-  const attribute = (n,d) => new BufferAttribute(new Float32Array(n*d),d).setUsage(DynamicDrawUsage)
+  let positions, colors
+
   return {
-    allocate(n) {
+    allocate(particles) {
+      const geometry = new BufferGeometry()
+      const count = particles.length
+      positions = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage)
+      colors = new BufferAttribute(new Float32Array(count * 4), 4).setUsage(DynamicDrawUsage)
+      const sizes = Float32Array.from(particles, particle => particle.size)
+      geometry.setAttribute('position', positions)
+      geometry.setAttribute('tone', colors)
+      geometry.setAttribute('diameter', new BufferAttribute(sizes, 1))
       cloud.geometry.dispose()
-      cloud.geometry = new BufferGeometry()
-      // Each moving point carries a small cluster of finer flecks.
-      n *= 4
-      xyz = attribute(n,3)
-      tone = attribute(n,4)
-      diameter = attribute(n,1)
-      cloud.geometry.setAttribute('position',xyz)
-      cloud.geometry.setAttribute('tone',tone)
-      cloud.geometry.setAttribute('diameter',diameter)
+      cloud.geometry = geometry
     },
-    resize(w,h) {
-      const dpr = Math.min(devicePixelRatio,2)
-      material.uniforms.dpr.value = dpr
+
+    resize(width, height, scale) {
+      const dpr = Math.min(devicePixelRatio, 2)
       renderer.setPixelRatio(dpr)
-      renderer.setSize(w,h,false)
-      Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2})
+      renderer.setSize(width, height, false)
+      material.uniforms.pixelScale.value = dpr * Math.min(1.12, Math.max(.82, scale / 13))
+      // Match the 32-unit drawing grid at z=0 regardless of viewport aspect ratio.
+      camera.aspect = width / height
+      camera.fov = 2 * Math.atan(height / (2 * scale * cameraDistance)) * 180 / Math.PI
       camera.updateProjectionMatrix()
     },
-    set(i,x,y,z,size,light,r,g,b,flecks) {
-      for (let k=0;k<4;k++) {
-        const j = i*4+k
-        xyz.setXYZ(j,x+flecks[k*2],y+flecks[k*2+1],z)
-        tone.setXYZW(j,r/255,g/255,b/255,k ? light*.82 : light)
-        diameter.setX(j,k ? 1.12+size*.24 : size)
-      }
+
+    set(index, particle, red, green, blue, opacity) {
+      positions.setXYZ(index, particle.x, -particle.y, particle.z)
+      colors.setXYZW(index, red / 255, green / 255, blue / 255, opacity)
     },
-    draw() {
-      xyz.needsUpdate = tone.needsUpdate = diameter.needsUpdate = true
-      renderer.render(scene,camera)
+
+    draw(offsetX, offsetY, pitch, yaw) {
+      cloud.position.set(offsetX, -offsetY, 0)
+      cloud.rotation.set(pitch, yaw, 0)
+      positions.needsUpdate = colors.needsUpdate = true
+      renderer.render(scene, camera)
     },
   }
 }
