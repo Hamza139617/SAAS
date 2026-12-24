@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Collect client briefs, brand assets, and approvals in one shared workspace. Try Relayboard's interactive onboarding demo.">
+  <title>Relayboard — Client onboarding from signed deal to kickoff</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body id="top">
+  <svg class="absolute size-0" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M3 30V2h14.5a8.75 8.75 0 010 17.5H11V14h6.5a3.25 3.25 0 000-6.5h-9V30zM14 21.5h7.5L29 30h-7.5z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap navbar flex items-center justify-between">
+      <a href="#top" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Relayboard</a>
+      <nav id="navigation" aria-label="Main"><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav>
+      <div class="flex items-center gap-3">
+        <a class="btn primary small" href="#demo">Try the demo <i data-lucide="arrow-up-right"></i></a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="opening">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="signal"></span> Client onboarding</div>
+          <h1>Know when<br>every client is<br><span>ready for kickoff.</span></h1>
+          <p>Collect briefs, files, and approvals in one shared workspace. See what’s missing, who owns the next step, and when the project is ready to start.</p>
+          <div class="hero-actions flex flex-wrap gap-3">
+            <a class="btn primary" href="#demo">Try the interactive demo <i data-lucide="arrow-right"></i></a>
+            <a class="btn secondary" href="#how"><i data-lucide="circle-play"></i>See how it works</a>
+          </div>
+        </div>
+        <div class="art hero-art" aria-hidden="true">
+          <div class="nebula"></div>
+          <div class="art-slot"><svg class="placeholder"><use href="#mark"/></svg></div>
+        </div>
+      </section>
+      <section class="wrap" id="product" aria-label="Live project preview">
+        <div class="board preview"></div>
+      </section>
+    </div>
+    <section class="wrap section" id="how">
+      <div class="kicker">How it works</div>
+      <h2>From signed deal to kickoff.</h2>
+      <div class="walk">
+        <div class="art walk-art" aria-hidden="true"><div class="nebula"></div><div class="art-slot"></div></div>
+        <div class="steps">
+          <article>
+            <div class="step-index">01 <span>/ 04</span></div>
+            <h3>Collect the brief</h3>
+            <p>Start with a reusable checklist. Give your client one place to share their goals, audience, contacts, and reference links.</p>
+            <a href="#demo" data-step="brief">Open a project brief <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article>
+            <div class="step-index">02 <span>/ 04</span></div>
+            <h3>Gather the files</h3>
+            <p>Request the exact assets you need, from a vector logo to product photos. See what’s arrived and what still needs review.</p>
+            <a href="#demo" data-step="files">View a file request <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article>
+            <div class="step-index">03 <span>/ 04</span></div>
+            <h3>Get approval</h3>
+            <p>Share a sitemap or scope for sign-off. If your client asks for changes, the next action comes back to your team with their note attached.</p>
+            <a href="#demo" data-step="approval">Review a proposal <i data-lucide="arrow-right"></i></a>
+          </article>
+          <article>
+            <div class="step-index">04 <span>/ 04</span></div>
+            <h3>Start the project</h3>
+            <p>When every required request is complete, both sides see <strong>Ready for kickoff</strong>. Reopen a request and it returns to the checklist as the next action.</p>
+            <a href="#demo">Try the interactive demo <i data-lucide="arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section demo-section" id="demo">
+      <div class="wrap">
+        <div class="kicker">Interactive demo</div>
+        <h2>Take a project to kickoff.</h2>
+        <div class="demo-guide flex justify-between items-center gap-4">
+          <p id="hint"></p>
+          <button class="reset shrink-0"><i data-lucide="rotate-ccw"></i>Reset demo</button>
+        </div>
+        <div class="board full"></div>
+        <p class="caption">Fictional projects · Changes stay in this tab until you reset or reload.</p>
+      </div>
+    </section>
+    <section class="wrap section text-center" id="pricing">
+      <div class="kicker">Pricing</div>
+      <h2>Choose your workspace.</h2>
+      <p>Sample plans for freelancers and small agencies.</p>
+      <div class="switch billing" role="group" aria-label="Billing frequency">
+        <button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly <span>Save 20%</span></button>
+      </div>
+      <div class="plans grid md:grid-cols-2 gap-5 text-left">
+        <article>
+          <i data-lucide="user-round"></i>
+          <h3>Solo</h3><p>For independent freelancers</p>
+          <div class="price"><b data-month="15">$15</b> / month</div>
+          <ul><li>1 team member</li><li>5 active projects</li><li>Client workspaces and reusable templates</li><li>Briefs, file requests, and approvals</li></ul>
+          <a href="#demo" class="btn secondary">Try the demo <i data-lucide="arrow-right"></i></a>
+        </article>
+        <article>
+          <i data-lucide="users-round"></i>
+          <h3>Studio</h3><p>For growing agencies</p>
+          <div class="price"><b data-month="45">$45</b> / month</div>
+          <ul><li>Up to 10 team members</li><li>Unlimited active projects</li><li>Everything in Solo</li><li>Team assignments and shared templates</li></ul>
+          <a href="#demo" class="btn primary">Try the demo <i data-lucide="arrow-right"></i></a>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section faq" id="faq">
+      <div class="kicker">FAQ</div>
+      <h2>Common questions</h2>
+      <details><summary>Who is Relayboard for?</summary><p>Freelancers and small agencies that need information, files, or decisions from a client before starting a project.</p></details>
+      <details><summary>What does my client see?</summary><p>Client view puts their next request and due date first. Below it they can check their submissions, review proposals, and follow the project’s activity. In the demo you can switch between two sample clients.</p></details>
+      <details><summary>When is a project ready for kickoff?</summary><p>All required requests must be complete, including any file reviews. Requesting changes leaves approval open. If your team reopens an item after sign-off, the project goes back to In progress.</p></details>
+      <details><summary>Can I try this with real client data?</summary><p>This demo uses sample projects and simulated files. It doesn’t invite clients, store uploads, or charge for subscriptions. Use fictional details when trying the forms.</p></details>
+    </section>
+    <section class="closing text-center">
+      <div class="wrap">
+        <svg class="mx-auto" aria-hidden="true"><use href="#mark"/></svg>
+        <h2>See what’s holding up<br>your next kickoff.</h2>
+        <a class="btn primary" href="#demo">Try the interactive demo <i data-lucide="arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap flex justify-between items-center">
+    <a href="#top" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Relayboard</a>
+    <a href="#top" class="inline-flex items-center gap-2">Back to top <i data-lucide="arrow-up"></i></a>
+  </footer>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <div class="sr-only" role="status" id="announcement"></div>
+</body>
+</html>
